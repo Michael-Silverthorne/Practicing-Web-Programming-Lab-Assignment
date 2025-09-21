@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab Assignment</title>
+</head>
+<body>
+    <h1>Web Programming Practice Assignment</h1>
+    <button onclick="refreshPage()">Home Button</button>
+
+    <div id="buttons">
+        <button onclick="task1()">Task 1</button>
+        <button onclick="task2()">Task 2</button>
+        <button onclick="task3()">Task 3</button>
+        <button onclick="task4()">Task 4</button>
+        <button onclick="task5()">Task 5</button>
+        <button onclick="task6()">Task 6</button>
+    </div>
+
+
+    <div id="task1Output">
+        <p id="quantityDisplay"></p>
+        <p id="percQuantityDisplay"></p>
+    </div>
+
+    <div id="task2Output">
+        <p id="ifcomp"></p>
+        <p id="switchcomp"></p>
+    </div>
+
+    <div id="task4Output" style="white-space: pre-line;"></div>
+
+    <div id="task5Output" style="white-space: pre-line;"></div>
+
+    <div id="task6Output" style="white-space: pre-line;"></div>
+
+<script>
+    // Refresh Page Cheap Back Button
+    function refreshPage() {
+    location.reload();
+    }
+
+    // Hides All Buttons
+    function hideButtons() {
+        document.querySelector("#buttons").style.display = "none";
+    }
+
+    // Task One
+    function task1() {
+        hideButtons();
+
+        let quantityDisplay = document.querySelector("#quantityDisplay");
+        let percQuantityDisplay = document.querySelector("#percQuantityDisplay");
+
+        let userInput = prompt("Please enter a number: ");
+
+        if (userInput !== null) {
+            userInput = userInput.trim();
+            if (!isNaN(userInput) && userInput !== "") {
+                quantityDisplay.textContent = `Quantity: ${userInput}`;
+            } else {
+                quantityDisplay.textContent = `Quantity: (invalid input)`;
+            }
+        } else {
+            quantityDisplay.textContent = `Quantity: (no input)`;
+        }
+
+        // Part B Calculate Percentage
+        let percInput = prompt("Please enter a percentage of the number you would like to calculate: ");
+
+        if (percInput !== null) {
+            percInput = percInput.trim();
+            if (!isNaN(percInput) && percInput !== "" && !isNaN(userInput) && userInput !== "") {
+                let percNum = (userInput / 100) * percInput;
+                percQuantityDisplay.textContent = `${percInput}% of ${userInput} is ${percNum}`;
+            } else {
+                percQuantityDisplay.textContent = `Percentage: (invalid input)`;
+            }
+        } else {
+            percQuantityDisplay.textContent = `Percentage: (no input)`;
+        }
+    }
+
+    // Task Two
+    function task2() {
+        hideButtons();
+
+        let ifcomputation = document.querySelector("#ifcomp");
+        let switchcomputation = document.querySelector("#switchcomp");
+
+        let gradeInput = prompt("Please enter a grade between 0 and 100: ");
+        gradeInput = gradeInput.trim();
+        let gradeNum = Number(gradeInput);
+
+        let letterGrade = "";
+        // Part A If Branches
+        if (!isNaN(gradeNum) && gradeNum >= 0 && gradeNum <= 100) {
+            if (gradeNum >= 91) letterGrade = "A";
+            else if (gradeNum >= 81) letterGrade = "B";
+            else if (gradeNum >= 71) letterGrade = "C";
+            else if (gradeNum >= 61) letterGrade = "D";
+            else letterGrade = "F";
+            ifcomputation.textContent = `A Using if/else: ${letterGrade}`;
+        } else {
+            ifcomputation.textContent = `A Using if/else: (Invalid input)`;
+        }
+
+        // Part B Switch Statement
+        switch (true) {
+            case (gradeNum >= 91 && gradeNum <= 100):
+                letterGrade = "A"; break;
+            case (gradeNum >= 81 && gradeNum <= 90):
+                letterGrade = "B"; break;
+            case (gradeNum >= 71 && gradeNum <= 80):
+                letterGrade = "C"; break;
+            case (gradeNum >= 61 && gradeNum <= 70):
+                letterGrade = "D"; break;
+            case (gradeNum >= 0 && gradeNum <= 60):
+                letterGrade = "F"; break;
+            default:
+                letterGrade = "(Invalid input)";
+        }
+        switchcomputation.textContent = `B Using switch: ${letterGrade}`;
+    }
+
+    // Task Three
+    function task3() {
+        hideButtons();
+
+        let professor = prompt("Enter the punishing professor's name:");
+        if (professor !== null) professor = professor.trim();
+
+        let line = prompt("Enter the line to write:");
+        if (line !== null) line = line.trim();
+        else line = "(no line entered)";
+
+        let timesInput = prompt("Enter the number of times to write the line:");
+        let times = Number(timesInput);
+
+        if (isNaN(times) || times <= 0) {
+        console.log("Invalid number of times entered. Task cancelled.");
+        return;
+        }
+
+        for (let i = 1; i <= times; i++) {
+        console.log(`${i}: ${line} - ${professor}`);
+        }
+    }
+
+    // Task Four
+    function task4() {
+        hideButtons();
+
+        const outputDiv = document.querySelector("#task4Output");
+
+        let professor = prompt("Enter the punishing professor's name:");
+        if (professor !== null) professor = professor.trim();
+
+        let line = prompt("Enter the line to write:");
+        if (line !== null) line = line.trim();
+        else line = "(no line entered)";
+
+        let timesInput = prompt("Enter the number of times to write the line:");
+        let times = Number(timesInput);
+
+        if (isNaN(times) || times <= 0) {
+        return;
+        }
+
+        let i = 1;
+        while (i <= times) {
+        outputDiv.textContent += `${i}: ${line} - ${professor}\n`;
+        i++;
+        }
+    }
+
+    // Task Five
+    function task5() {
+        hideButtons(); 
+
+        const outputDiv = document.querySelector("#task5Output");
+
+        const writeLines = () => {
+            let professor = prompt("Enter the punishing professor's name:");
+            professor = (professor !== null) ? professor.trim() : "(unknown)";
+
+            let line = prompt("Enter the line to write:");
+            line = (line !== null) ? line.trim() : "(no line entered)";
+
+            let timesInput = prompt("Enter the number of times to write the line:");
+            let times = Number(timesInput);
+
+            if (isNaN(times) || times <= 0) {
+                outputDiv.textContent = "Invalid number of times entered. Task cancelled.";
+                return;
+            }
+
+            let i = 1;
+            while (i <= times) {
+                outputDiv.textContent += `${i}: ${line} - ${professor}\n`;
+                i++;
+            }
+        };
+        writeLines();
+    }
+
+    // Task Five
+    function task6() {
+        hideButtons(); 
+
+        const outputDiv = document.querySelector("#task6Output");
+
+        // First Strategy
+        outputDiv.textContent += "Strategy 1: Nested for loops\n";
+        for (let factor1 = 1; factor1 <= 12; factor1++) {
+            for (let factor2 = 1; factor2 <= 12; factor2++) {
+                outputDiv.textContent += `${factor1} x ${factor2} = ${factor1 * factor2}\n`;
+            }
+            outputDiv.textContent += "\n";
+        }
+
+        // Second Strategy
+        outputDiv.textContent += "Strategy 2: Function inside a loop\n";
+        function createTable(factor1) {
+            let line = "";
+            for (let factor2 = 1; factor2 <= 12; factor2++) {
+                line += `${factor1} x ${factor2} = ${factor1 * factor2}\n`;
+            }
+            outputDiv.textContent += line + "\n";
+        }
+
+        for (let factor1 = 1; factor1 <= 12; factor1++) {
+            createTable(factor1);
+        }
+
+        // Third Strategy
+        outputDiv.textContent += "Strategy 3: Function with delimiter\n";
+        const allTables = (delimiter = 12) => {
+            const createTableWithDelimiter = (factor, stop) => {
+                let line = "";
+                for (let i = 1; i <= stop; i++) {
+                    line += `${factor} x ${i} = ${factor * i}\n`;
+                }
+                outputDiv.textContent += line + "\n";
+            };
+
+            for (let factor = 1; factor <= 12; factor++) {
+                createTableWithDelimiter(factor, delimiter);
+            }
+        };
+
+        // Call with default delimiter of 12
+        allTables();
+    }
+
+/* Task Six
+In a multi-line comment in your code, explain what hoisting is, in the context of
+
+A(Function Hoisting): A function that has been declared with the function keyword is able to be called before they are declared.
+
+B(Variable Hoisting): When a variable is declared but not initialized, its value is undefined. Variables that have ben declared with let and const are also hoisted but to not get initialized.
+
+Give a coded example of hoisting, using
+
+A(Function Hoisting): 
+    sayHello("Michael");
+
+    function SayHello(name) {
+        console.log("Hello," + name)
+    }
+
+B(Variable Hoisting):
+    console.log(example); <= Output is undefined
+    var example = "My name Is Michael"
+    console.log(example); <= Output is defined
+
+    Before the ECMA standards when a variable was declared with var and hoisted it would move the declaration to the top as well.
+    This caused issues with the code that was difficult for developers to debug.
+    With the introduction of Let and Const it allowed variables to be hoisted but they weren't initialized or set to undefined.
+    This helped prevent the issues that developers were running into previously.
+*/
+</script>
+</body>
+</html>
